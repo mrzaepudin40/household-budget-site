@@ -81,8 +81,9 @@ function viewExpenses(state) {
     '<section class="hero"><h1>Expenses</h1>' +
     '<p class="lede">Every purchase this month, in one list. Filter it, add a new one, or delete a mistake — the total follows along.</p></section>' +
     '<div class="card"><div class="chips" role="group" aria-label="Filter by category">' + buttons + '</div>' +
-    '<p class="month-total">Showing <b>' + list.length + '</b> expense' + (list.length === 1 ? '' : 's') + ' · Total <b id="exp-total">' + hlMoneyCents(total) + '</b></p>' +
-    '<table class="tx"><thead><tr><th>Date</th><th>What</th><th>Category</th><th class="num">Amount</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<p class="month-total">Showing <b>' + list.length + '</b> expense' + (list.length === 1 ? '' : 's') + ' · Listed total <b id="exp-total">' + hlMoneyCents(total) + '</b></p>' +
+    '<table class="tx"><thead><tr><th>Date</th><th>What</th><th>Category</th><th class="num">Amount</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<p class="note">The month\u2019s full spending is <b>' + hlMoney(hlTotals().spent) + '</b> — the rest is recurring charges and purchases not itemised here.</p></div>' +
     '<div class="card"><h2>Add an expense</h2>' +
     '<form id="add-expense" class="add-form">' +
     '<label>Description<input name="desc" type="text" required maxlength="60" placeholder="e.g. Weekly shop"></label>' +
